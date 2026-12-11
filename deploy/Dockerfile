@@ -8,7 +8,11 @@ COPY web/ ./
 ENV BASE_PATH=/alia-tokenizer-comparison/
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:1.27-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
+
+USER root
+RUN apk upgrade --no-cache
+USER 101
 LABEL org.opencontainers.image.source="https://github.com/montevive/alia-tokenizer-comparison"
 LABEL org.opencontainers.image.description="Montevive Labs — ALIA tokenizer comparison browser demo"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
